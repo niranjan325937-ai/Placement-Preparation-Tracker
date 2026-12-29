@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Visual Panel -->
+    <aside class="auth-visual">
+      <a href="index.html" class="auth-visual-brand">
+        <span class="brand-mark" data-brand-icon></span>
+        <span class="brand-text">
+          <span class="brand-name">PrepTrack</span>
+          <span class="brand-sub">Placement Hub</span>
+        </span>
+      </a>
+
+      <div class="auth-visual-body">
+        <h1>Welcome back to your placement workspace.</h1>
+        <p>Stay consistent with daily DSA practice, Core CS revision, aptitude accuracy, and structured interview prep.</p>
+        <ul class="auth-feature-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Track progress across all placement rounds
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Pre-loaded starter roadmap for beginners
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Email &amp; Password authentication (Firebase ready)
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-visual-foot">
+        Powered by Firebase Authentication &amp; Cloud Firestore.
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-panel">
+      <div class="auth-panel-top">
+        <a href="index.html" class="btn btn-ghost btn-sm">&larr; Back to Home</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div class="auth-card">
+          <h2>Sign In</h2>
+          <p>Enter your email and password to open your dashboard.</p>
+
+          <div class="auth-alert">
+            <strong>Firebase Auth:</strong> Sign in with your registered email and password. Passwords are handled securely by Firebase Authentication.
+          </div>
+
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="student@college.edu" required autocomplete="email" />
+              <span class="form-error" id="loginEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label">Password</label>
+              <div class="input-icon-wrap">
+                <input type="password" id="loginPassword" class="form-control has-trail" placeholder="Enter your password" required autocomplete="current-password" />
+                <button type="button" class="input-trail-btn" data-toggle-password="loginPassword" aria-label="Show password"></button>
+              </div>
+              <span class="form-error" id="loginPasswordError"></span>
+            </div>
+
+            <div class="auth-meta-row">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="rememberMe" checked />
+                <span>Remember me</span>
+              </label>
+              <a href="#" id="openForgotBtn">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+          </form>
+
+          <div class="auth-switch">
+            Don't have an account? <a href="register.html">Create one</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="forgotTitle">Reset Password</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="forgotModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="forgotForm" novalidate>
+        <div class="modal-body">
+          <p class="text-sm">Enter your registered email address and Firebase Authentication will send you a password reset link.</p>
+          <div class="form-group">
+            <label for="forgotEmail" class="form-label">Email Address</label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="student@college.edu" required />
+            <span class="form-error" id="forgotEmailError"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="forgotModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

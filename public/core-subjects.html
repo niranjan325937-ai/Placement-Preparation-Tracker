@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core CS Subjects — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarRoot"></div>
+    <div class="app-main">
+      <div id="topbarRoot"></div>
+
+      <main class="page-content">
+        <!-- 4 Core Subject Progress Cards -->
+        <section class="grid-4" id="coreSummaryGrid"></section>
+
+        <!-- Topics Management Card -->
+        <section class="card section-gap">
+          <div class="toolbar">
+            <div class="tabs" id="coreTabs" role="tablist" aria-label="Core CS subjects"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="openCoreModalBtn">+ Add Concept</button>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:0.85rem;">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap search-box">
+                <svg class="lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="coreSearch" class="form-control has-lead" placeholder="Search concepts or notes..." />
+              </div>
+              <select id="coreConfidenceFilter" class="form-control" aria-label="Filter by confidence">
+                <option value="All">All Confidence</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="loadCoreRoadmapBtn">Load Starter Concepts</button>
+          </div>
+
+          <div class="grid-3" id="coreCardsGrid"></div>
+          <div id="coreEmptyState"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Core Concept Modal -->
+  <div class="modal-overlay" id="coreModal" role="dialog" aria-modal="true" aria-labelledby="coreModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="coreModalTitle">Add Core Concept</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="coreModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="coreForm">
+        <div class="modal-body">
+          <input type="hidden" id="coreId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coreSubject" class="form-label">Subject</label>
+              <select id="coreSubject" class="form-control">
+                <option value="DBMS">DBMS</option>
+                <option value="OS">Operating Systems (OS)</option>
+                <option value="CN">Computer Networks (CN)</option>
+                <option value="OOP">OOP</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="coreConfidence" class="form-label">Confidence</label>
+              <select id="coreConfidence" class="form-control">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="coreTopic" class="form-label">Concept / Topic Title *</label>
+            <input type="text" id="coreTopic" class="form-control" placeholder="e.g., B+ Tree Indexing" required />
+          </div>
+          <div class="form-group">
+            <label for="coreStatus" class="form-label">Revision Status</label>
+            <select id="coreStatus" class="form-control">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="coreNotes" class="form-label">Short Revision Notes</label>
+            <textarea id="coreNotes" class="form-control" placeholder="Key definitions, comparisons, or interview gotchas..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="coreModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Concept</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/core-subjects.js"></script>
+</body>
+</html>

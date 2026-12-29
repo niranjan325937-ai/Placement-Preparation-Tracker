@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Visual Panel -->
+    <aside class="auth-visual">
+      <a href="index.html" class="auth-visual-brand">
+        <span class="brand-mark" data-brand-icon></span>
+        <span class="brand-text">
+          <span class="brand-name">PrepTrack</span>
+          <span class="brand-sub">Placement Hub</span>
+        </span>
+      </a>
+
+      <div class="auth-visual-body">
+        <h1>Start your placement prep with a clear roadmap.</h1>
+        <p>Create your student profile to organize DSA patterns, Aptitude drills, Core CS subjects, daily tasks, and interview questions.</p>
+        <ul class="auth-feature-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Clean student dashboard &amp; progress charts
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Instant light &amp; dark mode toggle
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            One-click starter roadmap for freshers
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-visual-foot">
+        Powered by Firebase Authentication &amp; Cloud Firestore.
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-panel">
+      <div class="auth-panel-top">
+        <a href="index.html" class="btn btn-ghost btn-sm">&larr; Back to Home</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div class="auth-card">
+          <h2>Create Account</h2>
+          <p>Set up your Placement Preparation Tracker profile.</p>
+
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regName" class="form-label">Full Name</label>
+              <input type="text" id="regName" class="form-control" placeholder="e.g., Priya Nair" required autocomplete="name" />
+              <span class="form-error" id="regNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label">Email Address</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="student@college.edu" required autocomplete="email" />
+              <span class="form-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regBranch" class="form-label">Branch / Year</label>
+                <input type="text" id="regBranch" class="form-control" placeholder="CSE Final Year" />
+              </div>
+              <div class="form-group">
+                <label for="regRole" class="form-label">Target Role</label>
+                <input type="text" id="regRole" class="form-control" placeholder="SDE Intern / FTE" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Password</label>
+              <div class="input-icon-wrap">
+                <input type="password" id="regPassword" class="form-control has-trail" placeholder="Create a password" required autocomplete="new-password" />
+                <button type="button" class="input-trail-btn" data-toggle-password="regPassword" aria-label="Show password"></button>
+              </div>
+              <div class="strength-meter"><div class="strength-fill" id="strengthFill"></div></div>
+              <span class="form-hint" id="strengthLabel">At least 6 characters</span>
+              <span class="form-error" id="regPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirm" class="form-label">Confirm Password</label>
+              <div class="input-icon-wrap">
+                <input type="password" id="regConfirm" class="form-control has-trail" placeholder="Re-enter password" required autocomplete="new-password" />
+                <button type="button" class="input-trail-btn" data-toggle-password="regConfirm" aria-label="Show password"></button>
+              </div>
+              <span class="form-error" id="regConfirmError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Create Account</button>
+          </form>
+
+          <div class="auth-switch">
+            Already have an account? <a href="login.html">Sign in</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

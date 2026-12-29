@@ -1,0 +1,23 @@
+# Local Firebase Web Configuration (never commit your real project keys)
+public/js/firebase-config.js
+
+# Service account keys & secrets (never place these in a frontend project)
+*serviceAccount*.json
+*-adminsdk-*.json
+.env
+.env.*
+
+# Firebase CLI local cache & logs
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# Node / temporary files
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

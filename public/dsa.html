@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Tracker — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarRoot"></div>
+    <div class="app-main">
+      <div id="topbarRoot"></div>
+
+      <main class="page-content">
+        <!-- Summary Metrics -->
+        <section class="grid-4" id="dsaStats"></section>
+
+        <!-- Pattern Progress Bars -->
+        <section class="card section-gap">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pattern Mastery</h2>
+              <p class="card-subtitle">Track solved problems across core coding interview patterns</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="loadDsaRoadmapBtn">Load Starter DSA Patterns</button>
+          </div>
+          <div id="patternChips" class="chip-filter-bar"></div>
+        </section>
+
+        <!-- Problems Table Card -->
+        <section class="card section-gap">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap search-box">
+                <svg class="lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="dsaSearch" class="form-control has-lead" placeholder="Search problem or notes..." />
+              </div>
+              <select id="dsaDifficultyFilter" class="form-control" aria-label="Filter by difficulty">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <select id="dsaStatusFilter" class="form-control" aria-label="Filter by status">
+                <option value="All">All Statuses</option>
+                <option value="Done">Done</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Not Started">Not Started</option>
+                <option value="Starred">Starred Only</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openDsaModalBtn">+ Add Problem</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">Rev</th>
+                  <th>Problem</th>
+                  <th>Pattern</th>
+                  <th>Difficulty</th>
+                  <th>Status</th>
+                  <th style="width:96px;text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dsaTableBody"></tbody>
+            </table>
+          </div>
+          <div id="dsaEmptyState"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Problem Modal -->
+  <div class="modal-overlay" id="dsaModal" role="dialog" aria-modal="true" aria-labelledby="dsaModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="dsaModalTitle">Add DSA Problem</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="dsaModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="dsaForm">
+        <div class="modal-body">
+          <input type="hidden" id="dsaId" />
+          <div class="form-group">
+            <label for="dsaTitle" class="form-label">Problem Title *</label>
+            <input type="text" id="dsaTitle" class="form-control" placeholder="e.g., Trapping Rain Water" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dsaPattern" class="form-label">Pattern *</label>
+              <select id="dsaPattern" class="form-control">
+                <option value="Arrays & Hashing">Arrays &amp; Hashing</option>
+                <option value="Two Pointers">Two Pointers</option>
+                <option value="Sliding Window">Sliding Window</option>
+                <option value="Binary Search">Binary Search</option>
+                <option value="Stack & Queue">Stack &amp; Queue</option>
+                <option value="Linked List">Linked List</option>
+                <option value="Trees & BST">Trees &amp; BST</option>
+                <option value="Graphs">Graphs</option>
+                <option value="Heaps">Heaps</option>
+                <option value="Greedy">Greedy</option>
+                <option value="Backtracking">Backtracking</option>
+                <option value="Dynamic Programming">Dynamic Programming</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dsaDifficulty" class="form-label">Difficulty</label>
+              <select id="dsaDifficulty" class="form-control">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dsaStatus" class="form-label">Status</label>
+              <select id="dsaStatus" class="form-control">
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Done">Done</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dsaPlatform" class="form-label">Platform</label>
+              <input type="text" id="dsaPlatform" class="form-control" placeholder="LeetCode / GFG / CodeChef" value="LeetCode" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dsaLink" class="form-label">Problem URL (Optional)</label>
+            <input type="url" id="dsaLink" class="form-control" placeholder="https://leetcode.com/problems/..." />
+          </div>
+          <div class="form-group">
+            <label for="dsaNotes" class="form-label">Approach / Revision Notes</label>
+            <textarea id="dsaNotes" class="form-control" placeholder="Key intuition, time & space complexity..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="dsaModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Problem</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/dsa.js"></script>
+</body>
+</html>

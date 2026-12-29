@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarRoot"></div>
+
+    <div class="app-main">
+      <div id="topbarRoot"></div>
+
+      <main class="page-content">
+        <!-- Demo Banner -->
+        <div class="demo-banner">
+          <span>
+            <strong>Cloud Sync Active:</strong> Your preparation data is saved securely to your personal Cloud Firestore workspace.
+          </span>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="loadRoadmapBtn">Load Starter Roadmap</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetDemoBtn">Reset Sample Data</button>
+          </div>
+        </div>
+
+        <!-- KPI Stat Cards -->
+        <section class="grid-4" id="kpiGrid" aria-label="Key preparation metrics"></section>
+
+        <!-- Primary Charts Row -->
+        <section class="grid-asymmetric section-gap">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Overall Readiness</h2>
+                <p class="card-subtitle">Combined progress across all 4 preparation pillars</p>
+              </div>
+              <span class="badge badge-primary" id="readinessBadge">On Track</span>
+            </div>
+            <div id="overallDonut"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Weekly Study Hours</h2>
+                <p class="card-subtitle">7-day study consistency log</p>
+              </div>
+              <span class="badge badge-info" id="weeklyTotalBadge">0h total</span>
+            </div>
+            <div id="weeklyChart"></div>
+          </div>
+        </section>
+
+        <!-- Subject Breakdown + Today's Tasks -->
+        <section class="grid-2 section-gap">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Subject Mastery</h2>
+                <p class="card-subtitle">Completion across DSA, Aptitude, Core CS &amp; Interview Prep</p>
+              </div>
+              <a href="core-subjects.html" class="btn btn-ghost btn-sm">View Core CS &rarr;</a>
+            </div>
+            <div id="subjectBars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Today's Tasks</h2>
+                <p class="card-subtitle">Check off tasks to update your progress live</p>
+              </div>
+              <a href="tasks.html" class="btn btn-soft btn-sm">Manage Tasks &rarr;</a>
+            </div>
+            <div class="item-list" id="todayTasksList"></div>
+          </div>
+        </section>
+
+        <!-- Focus Areas + Interview Spotlight -->
+        <section class="grid-2 section-gap">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">DSA Revision Spotlight</h2>
+                <p class="card-subtitle">Starred or in-progress problems to revisit</p>
+              </div>
+              <a href="dsa.html" class="btn btn-ghost btn-sm">Open DSA &rarr;</a>
+            </div>
+            <div class="item-list" id="dsaSpotlightList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Interview Prep Next Steps</h2>
+                <p class="card-subtitle">Questions still needing practice or final polish</p>
+              </div>
+              <a href="interview.html" class="btn btn-ghost btn-sm">Practice Now &rarr;</a>
+            </div>
+            <div class="item-list" id="interviewSpotlightList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Preparation Tracker — Ace Your Campus Placements</title>
+  <meta name="description" content="Organize DSA, Aptitude, Core CS subjects, daily tasks, and interview preparation in one modern student dashboard." />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body class="landing-body">
+
+  <!-- Sticky Navbar -->
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="sidebar-brand" style="padding:0;border:none;">
+        <span class="brand-mark" id="landingBrandIcon"></span>
+        <span class="brand-text">
+          <span class="brand-name">PrepTrack</span>
+          <span class="brand-sub">Placement Hub</span>
+        </span>
+      </a>
+
+      <nav class="landing-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#roadmap">Starter Roadmap</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="landing-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="login.html" class="btn btn-ghost hide-xs">Log In</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Open App</a>
+        <button type="button" class="icon-btn landing-menu-btn" id="landingMenuBtn" aria-label="Open menu"></button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+      <a href="#features">Features</a>
+      <a href="#roadmap">Starter Roadmap</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="login.html">Log In</a>
+      <a href="register.html">Create Account</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Built for Campus Placement Preparation</span>
+          <h1 class="hero-title">
+            Track Every Step Toward Your <span>Dream Offer</span>
+          </h1>
+          <p class="hero-copy">
+            Stop juggling scattered spreadsheets and bookmarks. Organize your DSA patterns, Aptitude drills, Core CS revision, daily tasks, and interview answers in one clean student workspace.
+          </p>
+          <div class="hero-cta-row">
+            <a href="register.html" class="btn btn-primary btn-lg">Start Tracking Free</a>
+            <a href="dashboard.html" class="btn btn-secondary btn-lg">Explore Live Dashboard</a>
+          </div>
+          <div class="hero-trust">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Starter Roadmap Included
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Light &amp; Dark Mode
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Mobile &amp; Laptop Ready
+            </span>
+          </div>
+        </div>
+
+        <!-- Visual Preview Card -->
+        <div class="hero-preview" aria-label="Sample dashboard preview">
+          <div class="preview-top">
+            <div class="preview-dots"><i></i><i></i><i></i></div>
+            <span class="badge badge-primary">Placement Readiness</span>
+          </div>
+          <div class="preview-stats">
+            <div class="preview-stat">
+              <small>Overall</small>
+              <strong style="color:var(--color-primary)">68%</strong>
+            </div>
+            <div class="preview-stat">
+              <small>DSA Solved</small>
+              <strong>7 / 12</strong>
+            </div>
+            <div class="preview-stat">
+              <small>Streak</small>
+              <strong style="color:var(--color-success)">6 days</strong>
+            </div>
+          </div>
+
+          <div class="preview-row">
+            <div class="preview-row-head">
+              <span>DSA Patterns</span>
+              <span class="text-muted">58%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:58%"></div></div>
+          </div>
+
+          <div class="preview-row">
+            <div class="preview-row-head">
+              <span>Aptitude Practice</span>
+              <span class="text-muted">67%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill accent" style="width:67%"></div></div>
+          </div>
+
+          <div class="preview-row">
+            <div class="preview-row-head">
+              <span>Core CS (DBMS, OS, CN, OOP)</span>
+              <span class="text-muted">58%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill warning" style="width:58%"></div></div>
+          </div>
+
+          <div class="preview-row">
+            <div class="preview-row-head">
+              <span>Interview Q&amp;A Ready</span>
+              <span class="text-muted">83%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill success" style="width:83%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="landing-section alt" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Everything You Need</span>
+          <h2>Six Focused Modules, One Consistent Workspace</h2>
+          <p>Designed specifically for college students preparing for online assessments, technical rounds, and HR interviews.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>DSA Problem Tracker</h3>
+            <p>Group problems by patterns like Two Pointers, Sliding Window, Binary Search, Trees, Graphs, and Dynamic Programming.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            </div>
+            <h3>Aptitude &amp; Accuracy</h3>
+            <p>Practice Quantitative, Logical Reasoning, and Verbal topics while monitoring solved counts and accuracy percentages.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Core CS Subjects</h3>
+            <p>Track mastery, confidence levels, and short revision notes across DBMS, Operating Systems, Computer Networks, and OOP.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Daily Task Manager</h3>
+            <p>Plan each day with priority labels, due dates, category tags, and instant completion checkboxes to build consistency.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            </div>
+            <h3>Interview Preparation</h3>
+            <p>Save personal answers for common HR &amp; Technical questions with STAR tips and log mock interview feedback.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Visual Progress Charts</h3>
+            <p>See your overall readiness donut, subject mastery bars, and 7-day study activity at a glance on your dashboard.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Starter Roadmap Preview -->
+    <section class="landing-section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Beginner Friendly</span>
+          <h2>Pre-Built Starter Roadmap Included</h2>
+          <p>Never start with a blank screen. Load our curated placement checklist in one click and customize it as you grow.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="roadmap-card">
+            <h3>DSA Patterns</h3>
+            <div class="chip-list">
+              <span class="topic-chip">Arrays &amp; Hashing</span>
+              <span class="topic-chip">Two Pointers</span>
+              <span class="topic-chip">Sliding Window</span>
+              <span class="topic-chip">Binary Search</span>
+              <span class="topic-chip">Trees &amp; Graphs</span>
+              <span class="topic-chip">Dynamic Programming</span>
+            </div>
+          </div>
+
+          <div class="roadmap-card">
+            <h3>Aptitude Topics</h3>
+            <div class="chip-list">
+              <span class="topic-chip">Percentages</span>
+              <span class="topic-chip">Time &amp; Work</span>
+              <span class="topic-chip">Probability</span>
+              <span class="topic-chip">Seating Puzzles</span>
+              <span class="topic-chip">Data Interpretation</span>
+              <span class="topic-chip">Verbal Ability</span>
+            </div>
+          </div>
+
+          <div class="roadmap-card">
+            <h3>Core CS Concepts</h3>
+            <div class="chip-list">
+              <span class="topic-chip">DBMS &amp; SQL</span>
+              <span class="topic-chip">Normalization &amp; ACID</span>
+              <span class="topic-chip">OS Scheduling</span>
+              <span class="topic-chip">Deadlocks &amp; Paging</span>
+              <span class="topic-chip">TCP/IP &amp; HTTP</span>
+              <span class="topic-chip">OOP &amp; SOLID</span>
+            </div>
+          </div>
+
+          <div class="roadmap-card">
+            <h3>HR &amp; Tech Interviews</h3>
+            <div class="chip-list">
+              <span class="topic-chip">Tell Me About Yourself</span>
+              <span class="topic-chip">Strengths &amp; Weakness</span>
+              <span class="topic-chip">STAR Project Stories</span>
+              <span class="topic-chip">SQL Joins Q&amp;A</span>
+              <span class="topic-chip">HashMap Internals</span>
+              <span class="topic-chip">Mock Score Logs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="landing-section alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple Workflow</span>
+          <h2>Ready in 3 Easy Steps</h2>
+        </div>
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Create Your Student Profile</h3>
+            <p>Register with your email and password, set your target role, and switch between light or dark mode anytime.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Load the Starter Roadmap</h3>
+            <p>One click adds essential DSA, Aptitude, Core CS, and HR interview items—or add your own custom topics.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Track Daily &amp; Improve</h3>
+            <p>Update task statuses daily, review weak subjects on your dashboard charts, and walk into interviews prepared.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Start Building Your Placement Habit Today</h2>
+          <p>Sign in with your email and password to save and sync your placement preparation progress securely in Cloud Firestore.</p>
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+            <a href="dashboard.html" class="btn btn-white btn-lg">Open Student Dashboard</a>
+            <a href="register.html" class="btn btn-outline-white btn-lg">Create Free Account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="container footer-inner">
+      <span><strong>Placement Preparation Tracker</strong> &mdash; Synced with Firebase Auth &amp; Cloud Firestore</span>
+      <div class="footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="dsa.html">DSA</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="core-subjects.html">Core CS</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="interview.html">Interview</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/landing.js"></script>
+</body>
+</html>

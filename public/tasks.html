@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Tasks — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarRoot"></div>
+    <div class="app-main">
+      <div id="topbarRoot"></div>
+
+      <main class="page-content">
+        <!-- Summary Metrics -->
+        <section class="grid-4" id="taskStats"></section>
+
+        <!-- Quick Add Form -->
+        <section class="card section-gap">
+          <div class="card-header" style="margin-bottom:0.75rem;">
+            <h2 class="card-title">Quick Add Task</h2>
+            <span class="text-xs text-muted">Plan your daily study goals in seconds</span>
+          </div>
+          <form class="quick-add" id="quickTaskForm">
+            <input type="text" id="quickTitle" class="form-control" placeholder="e.g., Solve 2 Binary Search problems..." required />
+            <select id="quickCategory" class="form-control" aria-label="Category">
+              <option value="DSA">DSA</option>
+              <option value="Aptitude">Aptitude</option>
+              <option value="Core CS">Core CS</option>
+              <option value="Interview">Interview</option>
+              <option value="General">General</option>
+            </select>
+            <select id="quickPriority" class="form-control" aria-label="Priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <input type="date" id="quickDate" class="form-control" aria-label="Due date" />
+            <button type="submit" class="btn btn-primary">+ Add Task</button>
+          </form>
+        </section>
+
+        <!-- Tasks List -->
+        <section class="card section-gap">
+          <div class="toolbar">
+            <div class="tabs" id="taskTabs" role="tablist" aria-label="Task filters"></div>
+            <div class="toolbar-filters" style="flex:0 1 auto;">
+              <select id="taskCategoryFilter" class="form-control" aria-label="Filter by category">
+                <option value="All">All Categories</option>
+                <option value="DSA">DSA</option>
+                <option value="Aptitude">Aptitude</option>
+                <option value="Core CS">Core CS</option>
+                <option value="Interview">Interview</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="item-list" id="tasksList"></div>
+          <div id="tasksEmptyState"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">Edit Task</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="taskModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="taskEditForm">
+        <div class="modal-body">
+          <input type="hidden" id="editTaskId" />
+          <div class="form-group">
+            <label for="editTaskTitle" class="form-label">Task Title *</label>
+            <input type="text" id="editTaskTitle" class="form-control" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editTaskCategory" class="form-label">Category</label>
+              <select id="editTaskCategory" class="form-control">
+                <option value="DSA">DSA</option>
+                <option value="Aptitude">Aptitude</option>
+                <option value="Core CS">Core CS</option>
+                <option value="Interview">Interview</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editTaskPriority" class="form-label">Priority</label>
+              <select id="editTaskPriority" class="form-control">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editTaskDate" class="form-label">Due Date</label>
+            <input type="date" id="editTaskDate" class="form-control" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="taskModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/tasks.js"></script>
+</body>
+</html>

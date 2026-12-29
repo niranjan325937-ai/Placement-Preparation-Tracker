@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Preparation — Placement Preparation Tracker</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("ppt_theme");
+      var theme = saved === "dark" || saved === "light"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarRoot"></div>
+    <div class="app-main">
+      <div id="topbarRoot"></div>
+
+      <main class="page-content">
+        <!-- Summary Metrics -->
+        <section class="grid-3" id="interviewStats"></section>
+
+        <!-- Questions & Mock Logs -->
+        <section class="card section-gap">
+          <div class="toolbar">
+            <div class="tabs" id="interviewTabs" role="tablist" aria-label="Interview categories"></div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" id="loadIntRoadmapBtn">Load Starter Q&amp;A</button>
+              <button type="button" class="btn btn-primary btn-sm" id="openIntModalBtn">+ Add Entry</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:0.85rem;">
+            <div class="toolbar-filters">
+              <div class="input-icon-wrap search-box">
+                <svg class="lead-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="intSearch" class="form-control has-lead" placeholder="Search questions, companies, notes..." />
+              </div>
+              <select id="intStatusFilter" class="form-control" aria-label="Filter by status">
+                <option value="All">All Statuses</option>
+                <option value="Confident">Confident</option>
+                <option value="Practiced">Practiced</option>
+                <option value="Not Started">Not Started</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="item-list" id="interviewList"></div>
+          <div id="interviewEmptyState"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Interview Item Modal -->
+  <div class="modal-overlay" id="intModal" role="dialog" aria-modal="true" aria-labelledby="intModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="intModalTitle">Add Interview Question</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="intModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="intForm">
+        <div class="modal-body">
+          <input type="hidden" id="intId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="intType" class="form-label">Type</label>
+              <select id="intType" class="form-control">
+                <option value="HR">HR Question</option>
+                <option value="Technical">Technical Q&amp;A</option>
+                <option value="Mock">Mock Interview Log</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="intStatus" class="form-label">Confidence Status</label>
+              <select id="intStatus" class="form-control">
+                <option value="Not Started">Not Started</option>
+                <option value="Practiced">Practiced</option>
+                <option value="Confident">Confident</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="intQuestion" class="form-label">Question / Mock Title *</label>
+            <input type="text" id="intQuestion" class="form-control" placeholder="e.g., Why do you want to join our company?" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="intCompany" class="form-label">Company / Tag</label>
+              <input type="text" id="intCompany" class="form-control" placeholder="General / TCS / Amazon" value="General" />
+            </div>
+            <div class="form-group" id="scoreGroup" style="display:none;">
+              <label for="intScore" class="form-label">Mock Score</label>
+              <input type="text" id="intScore" class="form-control" placeholder="e.g., 8 / 10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="intTip" class="form-label">Framework / Tip (Optional)</label>
+            <input type="text" id="intTip" class="form-control" placeholder="e.g., Use STAR method: Situation, Task, Action, Result" />
+          </div>
+          <div class="form-group">
+            <label for="intAnswer" class="form-label">Your Draft Answer / Feedback</label>
+            <textarea id="intAnswer" class="form-control" placeholder="Write your polished talking points or mock feedback..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="intModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/interview.js"></script>
+</body>
+</html>
